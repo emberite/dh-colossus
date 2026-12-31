@@ -2,7 +2,7 @@
   "id": "dh-colossus",
   "title": "Colossus: Colossus of the Drylands",
   "description": "Table tools for the Colossus of the Drylands campaign frame of the Daggerheart Core Rulebook, built on the system's colossus adversaries. A live Colossus Board shows every segment as a card in the colossus's shape, with HP, Broken tokens and the PCs climbing it; segment rules (Fatal, Chain, Strike, Armored, Weak Point, Invulnerable, Protected, Cascade, Collapse) are automated; segment tokens are arranged in the colossus's shape; and the Emergence of Kudamat tracks the Siphoning Track, Kudamat's Power and the colossi slain. Comes with Ikeri, Daktadae, Poy and Kelir, and the example colossus features.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "compatibility": {
     "minimum": "14",
     "verified": "14.370"
@@ -16,7 +16,7 @@
   ],
   "url": "https://github.com/emberite/dh-colossus",
   "manifest": "https://github.com/emberite/dh-colossus/releases/latest/download/module.json",
-  "download": "https://github.com/emberite/dh-colossus/releases/download/v0.2.0/module.zip",
+  "download": "https://github.com/emberite/dh-colossus/releases/download/v0.2.1/module.zip",
   "bugs": "https://github.com/emberite/dh-colossus/issues",
   "readme": "README.md",
   "license": "LICENSE",
