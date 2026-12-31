@@ -1,0 +1,353 @@
+{
+    "DHCO": {
+        "Menu": {
+            "Legend": "Colossus of the Drylands",
+            "Board": "Tablero del coloso",
+            "Drylands": "El surgimiento de Kudamat",
+            "Colossi": "Colosos"
+        },
+        "Card": {
+            "Alias": "The Drylands",
+            "Broken": {
+                "Title": "{segment}: Roto",
+                "Body": "{colossus}: el segmento {segment} está <em>Roto</em> ({n} ficha(s)) y no puede usar acciones ni reacciones hasta que se eliminen todas las fichas."
+            },
+            "Repaired": {
+                "Title": "{segment} se recupera",
+                "Body": "Se ha eliminado la última ficha: el segmento {segment} ya no está <em>Roto</em>."
+            },
+            "Destroyed": {
+                "Title": "{segment}: Destruido",
+                "Body": "{colossus}: el segmento {segment} marca su último Punto de Golpe y queda <em>Destruido</em>. No puede usar ninguno de sus rasgos, pero sigue ahí: los PJ pueden trepar por él y cruzarlo."
+            },
+            "Cascade": {
+                "Title": "Cascada",
+                "Body": "El segmento {from} ha sido Destruido: el segmento {to} marca {n} PG."
+            },
+            "Collapsed": {
+                "Title": "{colossus} se derrumba",
+                "Body": "{colossus} está <em>Derrumbado</em>: ahora se puede trepar a los segmentos que no son accesibles desde el suelo.",
+                "Permanent": "{colossus} está <em>Derrumbado</em> para siempre: se puede trepar a todos los segmentos desde el suelo."
+            },
+            "Risen": {
+                "Title": "{colossus} se alza de nuevo",
+                "Body": "{colossus} ya no está Derrumbado. Los segmentos muy por encima del suelo vuelven a estar fuera de alcance."
+            },
+            "Rider": {
+                "Climb": "<strong>{name}</strong> trepa a {colossus}: <strong>{to}</strong>.",
+                "Leap": "<strong>{name}</strong> salta de {from} a <strong>{to}</strong>.",
+                "Down": "<strong>{name}</strong> baja de {colossus}.",
+                "Fall": "¡<strong>{name}</strong> se cae de {colossus}!",
+                "Thrown": "¡{colossus} arroja a <strong>{name}</strong> al suelo!",
+                "FallDamage": "{colossus} está volando: un PJ que golpee el suelo recibe {damage} de daño físico."
+            },
+            "ShakeOff": {
+                "Title": "{colossus} se sacude a sus enemigos",
+                "Body": "Los objetivos que fallen su tirada de reacción de Fuerza caen al suelo y marcan un PG. Haz clic en quien caiga:",
+                "Falls": "{name} cae"
+            },
+            "Defeated": {
+                "Title": "¡{colossus} ha sido derrotado!",
+                "Fatal": "Su segmento fatal, {segment}, ha sido Destruido.",
+                "Chain": "Todos los segmentos de la Cadena {chain} han sido Destruidos.",
+                "All": "Todos los segmentos han sido Destruidos.",
+                "GM": "El coloso cae.",
+                "Shard": "El fragmento de alma que custodiaba {colossus} se hace añicos en las profundidades de la tierra, y un anillo de esencia brota del suelo a una milla a la redonda.",
+                "Body": "El coloso cae.",
+                "Shatter": "Destruir el fragmento de alma"
+            },
+            "Swarm": "{name} actúa dentro del segmento {segment} y marca {n} de Estrés al defenderse de las crías de Kelir."
+        },
+        "Damage": {
+            "Title": "{segment} de {colossus}",
+            "Summary": "Las reglas del coloso cambiaron los PG marcados de <strong>{from}</strong> a <strong>{to}</strong>:",
+            "NoHp": "El segmento {segment} no tiene Puntos de Golpe y no recibe daño.",
+            "Invulnerable": "Invulnerable: el segmento {segment} no recibe daño ahora.",
+            "Protected": "Protegido: el segmento {segment} no puede recibir daño ahora.",
+            "Strike": "Golpe: el segmento {segment} es inmune al daño de los ataques que no se hagan a alcance {range}.",
+            "Armored": "Blindado: el segmento {segment} marca 1 PG menos.",
+            "WeakPoint": "Punto débil: el segmento {segment} marca un PG adicional."
+        },
+        "Range": {
+            "melee": "Melé",
+            "veryClose": "Muy cerca",
+            "close": "Cerca",
+            "far": "Lejos",
+            "veryFar": "Muy lejos"
+        },
+        "Form": {
+            "passive": "Pasiva",
+            "action": "Acción",
+            "reaction": "Reacción"
+        },
+        "Rule": {
+            "fatal": "Fatal: cuando es Destruido, el coloso queda derrotado",
+            "chain": "Cadena: cuando todos los segmentos de la cadena son Destruidos, el coloso queda derrotado",
+            "strike": "Golpe: inmune al daño de los ataques que no se hagan dentro de este alcance",
+            "armored": "Blindado: marca 1 PG menos por ataque",
+            "weakPoint": "Punto débil: marca un PG adicional por ataques a alcance de Melé",
+            "invulnerable": "Invulnerable: no recibe daño (o solo mientras está Roto)",
+            "protected": "Protegido: no puede recibir daño hasta que se cumpla su condición",
+            "climbing": "Escalada: cambia la Dificultad para trepar a él",
+            "notClimbable": "No escalable: no se puede trepar a él",
+            "cascade": "Cascada: cuando es Destruido, otro segmento marca PG",
+            "collapse": "Derrumbe: el coloso se derrumba cuando se cumple su desencadenante",
+            "flying": "Vuelo",
+            "fallDamage": "Daño por caída",
+            "riderStress": "Las tiradas de acción en este segmento cuestan un Estrés",
+            "notWhileCollapsed": "No se puede usar mientras está Derrumbado"
+        },
+        "Condition": {
+            "dhcoBroken": {
+                "Name": "Roto",
+                "Short": "Este segmento no puede usar acciones ni reacciones hasta que se elimine la condición."
+            },
+            "dhcoDestroyed": {
+                "Name": "Destruido",
+                "Short": "Este segmento marcó su último Punto de Golpe y no puede usar ninguno de sus rasgos."
+            },
+            "dhcoCollapsed": {
+                "Name": "Derrumbado",
+                "Short": "El coloso se ha derrumbado: se puede trepar a los segmentos que no son accesibles desde el suelo."
+            },
+            "dhcoShaken": {
+                "Name": "Conmocionado",
+                "Short": "No ganas Esperanza con un resultado con Esperanza; en su lugar, elimina la condición Conmocionado.",
+                "Blocked": "{name} tiene la condición Conmocionado: esta tirada no da Esperanza y la condición se elimina."
+            },
+            "dhcoRattled": {
+                "Name": "Aturdido",
+                "Short": "Tienes desventaja en las tiradas de reacción hasta tu próxima tirada con Esperanza."
+            },
+            "dhcoTrapped": {
+                "Name": "Atrapado",
+                "Short": "Atrapado dentro del coloso hasta que el segmento que te retiene reciba daño Mayor o superior."
+            }
+        },
+        "Notify": {
+            "NoGM": "Hace falta un DJ conectado para modificar el coloso.",
+            "NoCore": "El módulo Daggerheart Core Rulebook no está activo.",
+            "NoCoreModule": "Colossus: el módulo Daggerheart Core Rulebook (daggerheart-core) no está activo. De él salen las ilustraciones de los colosos y los enlaces al reglamento.",
+            "Destroyed": "El segmento {segment} está Destruido y no puede usar ninguno de sus rasgos.",
+            "Broken": "El segmento {segment} está Roto y no puede usar acciones ni reacciones hasta que se eliminen todas sus fichas.",
+            "Collapsed": "{colossus} está Derrumbado y no puede usar {feature}.",
+            "RiderImmune": "El ataque estándar del segmento {segment} no puede usarse contra un PJ que esté sobre él ({names}). Usa otro segmento.",
+            "RiderAdvantage": "{name} está sobre ese segmento: ventaja en el ataque.",
+            "NoCharacter": "Selecciona el token de tu personaje (o asigna tu personaje) para trepar.",
+            "NotOnScene": "Coloca el coloso en la escena para abrir su tablero.",
+            "NoBaseActor": "El actor de este segmento no está en el mundo, así que no se puede guardar su disposición. Importa primero el coloso."
+        },
+        "Board": {
+            "Title": "Tablero del coloso",
+            "Open": "Tablero del coloso",
+            "EmptyTitle": "Aquí no hay ningún coloso",
+            "EmptyBody": "Arrastra la estructura de un coloso desde el compendio Colossi a la escena: sus segmentos se colocan con ella y aparecen aquí.",
+            "Tier": "Rango {tier}",
+            "Thresholds": "Umbrales de daño (Mayor / Severo), compartidos por todos los segmentos",
+            "Stress": "Estrés, compartido por todos los segmentos",
+            "Defeated": "Derrotado",
+            "Flying": "Volando",
+            "Collapsed": "Derrumbado",
+            "Permanently": "permanentemente",
+            "Tokens": "{n} ficha(s)",
+            "ClearToken": "Eliminar una ficha",
+            "Collapse": "Derrumbar",
+            "Rise": "Alzar",
+            "Edit": "Editar disposición",
+            "Done": "Listo",
+            "EditHint": "Arrastra las tarjetas para moverlas, arrastra la esquina para cambiar su tamaño, haz doble clic en un nombre para cambiarlo y haz clic en dos tarjetas para vincularlas o desvincularlas",
+            "Editing": "Arrastra las tarjetas para moverlas, arrastra una esquina para cambiar su tamaño y haz doble clic en un nombre para cambiarlo. Haz clic en una tarjeta y luego en otra para vincularlas o desvincularlas como adyacentes.",
+            "Arrange": "Ordenar tokens",
+            "ArrangeHint": "Coloca los tokens de los segmentos en el lienzo con la forma del tablero, alrededor del token de la estructura",
+            "Defeat": "Derrotar",
+            "Undefeat": "Deshacer derrota",
+            "DefeatConfirm": "¿Marcar {colossus} como derrotado?",
+            "Rules": "Reglas",
+            "MissingParts": "{n} segmento(s) no están en la escena.",
+            "PlaceParts": "Colocar segmentos",
+            "Difficulty": "Dificultad",
+            "ClimbDifficulty": "trepar {n}",
+            "HP": "Puntos de Golpe",
+            "NoHp": "PG: ninguno",
+            "Broken": "Roto",
+            "Destroyed": "Destruido",
+            "GroundOn": "Se puede trepar desde el suelo (haz clic para cambiarlo)",
+            "GroundOff": "Fuera de alcance desde el suelo hasta que el coloso esté Derrumbado (haz clic para cambiarlo)",
+            "ClimbHint": "Trepar o saltar aquí: tirada de Agilidad o Fuerza, Dificultad {n}",
+            "AddBroken": "Poner una ficha de Roto",
+            "ClearBroken": "Eliminar una ficha de Roto",
+            "Sheet": "Abrir la hoja",
+            "NoSegments": "Este coloso no tiene segmentos en la escena.",
+            "Ground": "En el suelo",
+            "NobodyOnGround": "Nadie",
+            "On": "en {segment}",
+            "OnGround": "en el suelo",
+            "ClimbDownHint": "Bajar",
+            "MeHint": "Trepa a un segmento desde el suelo o salta a uno adyacente al que ocupas. Mientras estás sobre un segmento tienes ventaja en los ataques contra él, y su ataque estándar no puede usarse contra ti.",
+            "NoCharacter": "Selecciona el token de tu personaje para trepar al coloso.",
+            "GMHint": "Haz clic en una tarjeta para seleccionar su token y clic derecho para fijarlo como objetivo. Arrastra un retrato para mover a un PJ sin tirada.",
+            "Features": "El coloso entero",
+            "Legend": "Reglas de segmentos",
+            "Rename": "Renombrar segmento",
+            "Save": "Guardar",
+            "Linked": "{a} y {b} ahora son adyacentes.",
+            "Unlinked": "{a} y {b} ya no son adyacentes.",
+            "Climb": "Trepar",
+            "Leap": "Saltar",
+            "ClimbPrompt": "Trepar a {colossus}, segmento <strong>{to}</strong>: haz una tirada de acción contra Dificultad <strong>{difficulty}</strong>.",
+            "LeapPrompt": "Saltar de {from} a <strong>{to}</strong>: haz una tirada de acción contra Dificultad <strong>{difficulty}</strong>.",
+            "ClimbFailed": "{name} no logra llegar al segmento {segment}.",
+            "Why": {
+                "notClimbable": "No se puede trepar a este segmento.",
+                "notFromGround": "Este segmento está fuera de alcance desde el suelo hasta que el coloso esté Derrumbado.",
+                "notAdjacent": "Solo puedes saltar a un segmento adyacente al que ocupas.",
+                "same": "Ya estás ahí."
+            }
+        },
+        "Drylands": {
+            "Title": "El surgimiento de Kudamat",
+            "Heading": "El surgimiento de Kudamat",
+            "Sub": "Kudamat absorbe poder de sus fragmentos de alma mientras el grupo descansa. Cada coloso abatido destruye uno.",
+            "Kudamat": "Kudamat",
+            "KudamatDescription": "El dios de Godfell Mountain, surgido con un Poder de {power}.",
+            "Phase": {
+                "hunt": "Cacería",
+                "interlude": "Interludio"
+            },
+            "PhaseBody": {
+                "hunt": "Un coloso se ha alzado. Los descansos que se hagan ahora marcan el contador de absorción.",
+                "interlude": "Tiempo para tareas más pequeñas y personales por The Drylands. Los descansos no marcan el contador."
+            },
+            "Track": "Contador de absorción",
+            "TrackHint": "Empieza con una casilla marcada. Descanso corto durante una cacería: marca 1. Descanso largo: marca 2. Cuando un coloso es derrotado o el contador se llena, tira un d12 por casilla marcada.",
+            "ShortRest": "Descanso corto",
+            "LongRest": "Descanso largo",
+            "RollSiphon": "Tirar {n}d12",
+            "Power": "Poder de Kudamat",
+            "SetPower": "Fijar el Poder de Kudamat",
+            "PowerHint": "Si surgiera ahora: umbral Mayor {major}, umbral Severo {severe}.",
+            "Slain": "Colosos abatidos",
+            "Level": "nivel de grupo {level}",
+            "AddSlain": "Añadir un coloso abatido",
+            "ColossusName": "Nombre del coloso",
+            "RemoveSlain": "Quitar un coloso abatido",
+            "RemoveSlainConfirm": "¿Quitar {name} de los colosos abatidos?",
+            "AlreadySlain": "{name} ya está entre los colosos abatidos.",
+            "UnknownColossus": "Un coloso",
+            "Emerges": {
+                "Title": "Kudamat surge",
+                "Slain": "Los nueve colosos han sido abatidos. Kudamat surge de Godfell Mountain con un Poder de {power}.",
+                "Power": "El Poder de Kudamat alcanza {power}. Surge de Godfell Mountain.",
+                "Thresholds": "Créalo como adversario Coloso: umbral Mayor {major}, umbral Severo {severe}."
+            },
+            "Build": "Crear a Kudamat",
+            "Rebuild": "Crear de nuevo a Kudamat",
+            "Built": "Kudamat se ha creado como estructura de coloso (Mayor {major}, Severo {severe}). Añade sus segmentos en la pestaña Coloso de sus ajustes.",
+            "Rules": "El surgimiento de Kudamat",
+            "HuntRules": "Cacerías e interludios",
+            "Reset": "Restablecer",
+            "ResetConfirm": "¿Restablecer el contador de absorción, el Poder de Kudamat y los colosos abatidos?",
+            "NotHunting": "El grupo no está de cacería: los descansos no marcan el contador de absorción.",
+            "LastRest": {
+                "short": "Última marca: un descanso corto el {date}.",
+                "long": "Última marca: un descanso largo el {date}."
+            },
+            "Siphon": {
+                "Title": "Kudamat absorbe poder",
+                "Short": "Un descanso corto durante la cacería: el contador de absorción está en {track}/{max}.",
+                "Long": "Un descanso largo durante la cacería: el contador de absorción está en {track}/{max}.",
+                "RollTitle": "El fragmento de alma alimenta a Kudamat",
+                "Result": "El Poder de Kudamat aumenta en {gained}: {from} → <strong>{to}</strong>. El contador de absorción vuelve a 1.",
+                "Reason": {
+                    "full": "El contador de absorción está lleno.",
+                    "defeated": "Un coloso ha sido derrotado.",
+                    "manual": "El DJ tira la absorción."
+                }
+            },
+            "Shatter": {
+                "Title": "Un fragmento de alma se hace añicos",
+                "Body": "Con {name} fuera de combate, el fragmento de alma que custodiaba se hace añicos y Kudamat ya no puede absorber su poder.",
+                "Level": "Los PJ suben de nivel de inmediato, al nivel {level}.",
+                "Count": "Colosos abatidos: {n} de {total}."
+            },
+            "Log": {
+                "Title": "Registro",
+                "Short": "Descanso corto: contador de absorción {from} → {to}",
+                "Long": "Descanso largo: contador de absorción {from} → {to}",
+                "Siphon": "Tirada de {n}d12: Kudamat gana {gained}, Poder {power}",
+                "Slain": "Coloso abatido: {name}",
+                "Unslain": "{name} se ha quitado de los colosos abatidos",
+                "PowerSet": "Poder fijado en {power}",
+                "Built": "Kudamat creado (Mayor {major}, Severo {severe})",
+                "Reset": "Campaña restablecida",
+                "Phase": {
+                    "hunt": "Comienza una cacería",
+                    "interlude": "Comienza un interludio"
+                }
+            }
+        },
+        "Settings": {
+            "Segment": {
+                "Legend": "Tablero del coloso",
+                "Key": "Clave del segmento",
+                "KeyHint": "Nombre corto que usan otros segmentos para indicar que son adyacentes a este, como «torso» o «leg».",
+                "Adjacent": "Segmentos adyacentes",
+                "AdjacentHint": "Claves de los segmentos a los que un PJ puede saltar desde este, separadas por comas. Déjalo vacío para permitir todos los segmentos. También puedes vincular tarjetas en el tablero.",
+                "Ground": "Escalable desde el suelo",
+                "GroundHint": "Desactivado para segmentos muy por encima del suelo: solo se llega a ellos desde segmentos adyacentes o cuando el coloso está Derrumbado."
+            },
+            "damageRules": {
+                "Name": "Reglas de daño de los segmentos",
+                "Hint": "Aplica Golpe, Blindado, Punto débil, Invulnerable y Protegido cuando un segmento recibe daño, y susurra al DJ qué ha cambiado."
+            },
+            "enforce": {
+                "Name": "Los segmentos Rotos y Destruidos no pueden actuar",
+                "Hint": "Impide que los segmentos Rotos usen acciones y reacciones, que los Destruidos usen rasgos y que el ataque estándar de un segmento tenga como objetivo a un PJ que esté sobre él."
+            },
+            "riderAdvantage": {
+                "Name": "Ventaja sobre el coloso",
+                "Hint": "Un PJ que está sobre un segmento tiene ventaja en los ataques contra ese segmento."
+            },
+            "collapse": {
+                "Name": "Derrumbar automáticamente",
+                "Hint": "Derrumba el coloso cuando se activa el rasgo Derrumbe de un segmento (patas marcadas o Destruidas)."
+            },
+            "climbRolls": {
+                "Name": "Tirar para trepar",
+                "Hint": "Trepar a un segmento o saltar a otro pide una tirada de Agilidad o Fuerza contra la Dificultad del segmento. Desactivado: trepar solo mueve al PJ."
+            },
+            "moveTokens": {
+                "Name": "Mover los tokens de los PJ a los segmentos",
+                "Hint": "Cuando un PJ trepa a un segmento, mueve su token sobre el token del segmento."
+            },
+            "autoArrange": {
+                "Name": "Ordenar los tokens de los segmentos",
+                "Hint": "Al colocar un coloso, ordena los tokens de sus segmentos con la forma del coloso en lugar de dispersarlos."
+            },
+            "arrangeScale": {
+                "Name": "Escala de la disposición",
+                "Hint": "Casillas de cuadrícula por celda del tablero al ordenar los tokens de los segmentos en el lienzo."
+            },
+            "conditions": {
+                "Name": "Condiciones Conmocionado, Aturdido y Atrapado",
+                "Hint": "Añade las condiciones de los colosos como estados de token. Conmocionado bloquea la Esperanza de la próxima tirada con Esperanza; Aturdido da desventaja en las tiradas de reacción hasta la próxima tirada con Esperanza."
+            },
+            "campaign": {
+                "Name": "El surgimiento de Kudamat",
+                "Hint": "Lleva la cuenta del contador de absorción, el Poder de Kudamat y los colosos abatidos, y ofrece destruir el fragmento de alma cuando un coloso es derrotado."
+            },
+            "autoSiphon": {
+                "Name": "Los descansos marcan el contador de absorción",
+                "Hint": "Durante una cacería, un descanso corto marca el contador una vez y uno largo, dos."
+            },
+            "restWindow": {
+                "Name": "Margen entre descansos (minutos)",
+                "Hint": "Cada PJ publica su propia tarjeta de descanso. Los descansos del mismo tipo dentro de este margen de minutos cuentan como uno."
+            },
+            "campaignPublic": {
+                "Name": "Los jugadores ven el Poder de Kudamat",
+                "Hint": "Las tiradas de absorción y los cambios del contador son públicos. Desactivado: solo los ve el DJ."
+            }
+        }
+    }
+}

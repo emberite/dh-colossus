@@ -495,7 +495,7 @@ export class ColossusBoard extends HandlebarsApplicationMixin(ApplicationV2) {
 
     static async #onPlaceParts() {
         const fw = this.fwToken;
-        await fw.actor.system.typeData.placeParts(fw);
+        await fw.actor.system.typeData.placeParts({ token: fw });
         setTimeout(() => arrangeTokens(fw), 900);
     }
 }

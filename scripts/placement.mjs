@@ -47,9 +47,12 @@ export function registerPlacement() {
     const Model = CONFIG.DH?.ACTOR?.adversaryTypeModels?.colossus;
     if (!Model?.prototype?.placeParts) return;
     const original = Model.prototype.placeParts;
-    Model.prototype.placeParts = async function (token) {
-        const result = await original.call(this, token);
-        const fw = token ?? this.parent?.parent?.token;
+    // The system passes { token, missingParts } since 2.13.3 and the token itself before that.
+    const takesToken = original.length > 0;
+    Model.prototype.placeParts = async function (options = {}) {
+        const given = options instanceof foundry.documents.TokenDocument ? options : options?.token;
+        const fw = given ?? this.parent?.parent?.token;
+        const result = await original.call(this, takesToken ? fw : { ...(given === options ? {} : options), token: fw });
         if (fw && setting('autoArrange') && game.user.isGM) {
             // The system animates the new tokens to random spots; arrange once that's done.
             setTimeout(() => arrangeTokens(fw).catch(err => console.error(`${MODULE_ID} | arrange`, err)), 800);

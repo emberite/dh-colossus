@@ -1,0 +1,353 @@
+{
+    "DHCO": {
+        "Menu": {
+            "Legend": "Colossus of the Drylands",
+            "Board": "Koloss-Tafel",
+            "Drylands": "Kudamats Erwachen",
+            "Colossi": "Kolosse"
+        },
+        "Card": {
+            "Alias": "Die Drylands",
+            "Broken": {
+                "Title": "{segment}: Gebrochen",
+                "Body": "{colossus}: Das Segment {segment} ist <em>Gebrochen</em> ({n} Marker) und kann keine Aktionen oder Reaktionen nutzen, bis alle Marker gelöscht sind."
+            },
+            "Repaired": {
+                "Title": "{segment} erholt sich",
+                "Body": "Der letzte Marker ist gelöscht: Das Segment {segment} ist nicht mehr <em>Gebrochen</em>."
+            },
+            "Destroyed": {
+                "Title": "{segment}: Zerstört",
+                "Body": "{colossus}: Das Segment {segment} markiert seinen letzten Trefferpunkt und ist <em>Zerstört</em>. Es kann keines seiner Merkmale nutzen, ist aber noch da: SC können darauf und darüber klettern."
+            },
+            "Cascade": {
+                "Title": "Kaskade",
+                "Body": "Das Segment {from} ist Zerstört: Das Segment {to} markiert {n} TP."
+            },
+            "Collapsed": {
+                "Title": "{colossus} bricht zusammen",
+                "Body": "{colossus} ist <em>Zusammengebrochen</em>: Segmente, die vom Boden aus nicht erreichbar sind, können jetzt erklettert werden.",
+                "Permanent": "{colossus} ist endgültig <em>Zusammengebrochen</em>: Jedes Segment kann vom Boden aus erklettert werden."
+            },
+            "Risen": {
+                "Title": "{colossus} erhebt sich wieder",
+                "Body": "{colossus} ist nicht mehr Zusammengebrochen. Segmente hoch über dem Boden sind wieder außer Reichweite."
+            },
+            "Rider": {
+                "Climb": "<strong>{name}</strong> klettert auf {colossus}: <strong>{to}</strong>.",
+                "Leap": "<strong>{name}</strong> springt von {from} zu <strong>{to}</strong>.",
+                "Down": "<strong>{name}</strong> klettert von {colossus} herunter.",
+                "Fall": "<strong>{name}</strong> stürzt von {colossus}!",
+                "Thrown": "<strong>{name}</strong> wird von {colossus} zu Boden geschleudert!",
+                "FallDamage": "{colossus} fliegt: Ein SC, der auf dem Boden aufschlägt, erleidet {damage} physischen Schaden."
+            },
+            "ShakeOff": {
+                "Title": "{colossus} schüttelt Angreifende ab",
+                "Body": "Ziele, deren Reaktionswurf auf Stärke misslingt, fallen zu Boden und markieren 1 TP. Klicke an, wer fällt:",
+                "Falls": "{name} fällt"
+            },
+            "Defeated": {
+                "Title": "{colossus} ist besiegt!",
+                "Fatal": "Das tödliche Segment {segment} ist Zerstört.",
+                "Chain": "Jedes Segment der Kette {chain} ist Zerstört.",
+                "All": "Jedes Segment ist Zerstört.",
+                "GM": "Der Koloss fällt.",
+                "Shard": "Der Seelensplitter, den {colossus} bewacht hat, zerspringt tief unter der Erde, und im Umkreis von einer Meile bricht ein Ring aus Essentia aus dem Boden.",
+                "Body": "Der Koloss fällt.",
+                "Shatter": "Seelensplitter zerschmettern"
+            },
+            "Swarm": "{name} handelt im Inneren von {segment} und markiert {n} Stress, um Kelirs Kinder abzuwehren."
+        },
+        "Damage": {
+            "Title": "{segment} von {colossus}",
+            "Summary": "Die Koloss-Regeln haben die markierten TP von <strong>{from}</strong> auf <strong>{to}</strong> geändert:",
+            "NoHp": "Das Segment {segment} hat keine Trefferpunkte und erleidet keinen Schaden.",
+            "Invulnerable": "Unverwundbar: Das Segment {segment} erleidet jetzt keinen Schaden.",
+            "Protected": "Geschützt: Das Segment {segment} kann jetzt nicht beschädigt werden.",
+            "Strike": "Treffzone: Das Segment {segment} ist immun gegen Schaden durch Angriffe außerhalb dieser Distanz: {range}.",
+            "Armored": "Gepanzert: Das Segment {segment} markiert 1 TP weniger.",
+            "WeakPoint": "Schwachstelle: Das Segment {segment} markiert 1 TP zusätzlich."
+        },
+        "Range": {
+            "melee": "Unmittelbar",
+            "veryClose": "Sehr kurz",
+            "close": "Kurz",
+            "far": "Weit",
+            "veryFar": "Sehr weit"
+        },
+        "Form": {
+            "passive": "Passiv",
+            "action": "Aktion",
+            "reaction": "Reaktion"
+        },
+        "Rule": {
+            "fatal": "Tödlich: Wird es Zerstört, ist der Koloss besiegt",
+            "chain": "Kette: Ist jedes Segment der Kette Zerstört, ist der Koloss besiegt",
+            "strike": "Treffzone: immun gegen Schaden durch Angriffe außerhalb dieser Distanz",
+            "armored": "Gepanzert: markiert bei einem Angriff 1 TP weniger",
+            "weakPoint": "Schwachstelle: markiert bei Angriffen aus unmittelbarer Distanz 1 TP zusätzlich",
+            "invulnerable": "Unverwundbar: erleidet keinen Schaden (oder nur, solange es Gebrochen ist)",
+            "protected": "Geschützt: kann nicht beschädigt werden, bis die Bedingung erfüllt ist",
+            "climbing": "Klettern: ändert den Schwierigkeitsgrad, um es zu erklettern",
+            "notClimbable": "Nicht erkletterbar: kann nicht erklettert werden",
+            "cascade": "Kaskade: Wird es Zerstört, markiert ein anderes Segment TP",
+            "collapse": "Zusammenbruch: Der Koloss bricht zusammen, wenn der Auslöser eintritt",
+            "flying": "Flug",
+            "fallDamage": "Sturzschaden",
+            "riderStress": "Aktionswürfe auf diesem Segment kosten 1 Stress",
+            "notWhileCollapsed": "Nicht nutzbar, solange der Koloss Zusammengebrochen ist"
+        },
+        "Condition": {
+            "dhcoBroken": {
+                "Name": "Gebrochen",
+                "Short": "Dieses Segment kann keine Aktionen oder Reaktionen nutzen, bis der Zustand gelöscht ist."
+            },
+            "dhcoDestroyed": {
+                "Name": "Zerstört",
+                "Short": "Dieses Segment hat seinen letzten Trefferpunkt markiert und kann keines seiner Merkmale nutzen."
+            },
+            "dhcoCollapsed": {
+                "Name": "Zusammengebrochen",
+                "Short": "Der Koloss ist zusammengebrochen: Segmente, die vom Boden aus nicht erreichbar sind, können erklettert werden."
+            },
+            "dhcoShaken": {
+                "Name": "Verunsichert",
+                "Short": "Bei einem Ergebnis mit Hoffnung erhältst du keine Hoffnung; lösche stattdessen den Zustand Verunsichert.",
+                "Blocked": "{name} ist Verunsichert: keine Hoffnung durch diesen Wurf, und Verunsichert wird gelöscht."
+            },
+            "dhcoRattled": {
+                "Name": "Erschüttert",
+                "Short": "Du hast Nachteil auf Reaktionswürfe bis zu deinem nächsten Wurf mit Hoffnung."
+            },
+            "dhcoTrapped": {
+                "Name": "Gefangen",
+                "Short": "Im Inneren des Kolosses gefangen, bis das Segment, das dich festhält, mindestens mittleren Schaden erleidet."
+            }
+        },
+        "Notify": {
+            "NoGM": "Eine SL muss verbunden sein, um den Koloss zu ändern.",
+            "NoCore": "Das Core-Rulebook-Modul für Daggerheart ist nicht aktiv.",
+            "NoCoreModule": "Colossus: Das Core-Rulebook-Modul für Daggerheart (daggerheart-core) ist nicht aktiv. Von dort stammen die Bilder der Kolosse und die Links zum Regelwerk.",
+            "Destroyed": "Das Segment {segment} ist Zerstört und kann keines seiner Merkmale nutzen.",
+            "Broken": "Das Segment {segment} ist Gebrochen und kann keine Aktionen oder Reaktionen nutzen, bis alle Marker gelöscht sind.",
+            "Collapsed": "{colossus} ist Zusammengebrochen und kann {feature} nicht nutzen.",
+            "RiderImmune": "Der Standardangriff des Segments {segment} kann nicht gegen SC genutzt werden, die sich darauf befinden ({names}). Nutze ein anderes Segment.",
+            "RiderAdvantage": "{name} befindet sich auf diesem Segment: Vorteil auf den Angriff.",
+            "NoCharacter": "Wähle das Token deines Charakters aus (oder lege deinen Charakter fest), um zu klettern.",
+            "NotOnScene": "Platziere den Koloss in der Szene, um seine Tafel zu öffnen.",
+            "NoBaseActor": "Der Akteur dieses Segments ist nicht in der Welt, daher kann die Anordnung nicht gespeichert werden. Importiere zuerst den Koloss."
+        },
+        "Board": {
+            "Title": "Koloss-Tafel",
+            "Open": "Koloss-Tafel",
+            "EmptyTitle": "Kein Koloss vorhanden",
+            "EmptyBody": "Ziehe das Grundgerüst eines Kolosses aus dem Kompendium „Colossi“ in die Szene: Seine Segmente werden mitplatziert und erscheinen hier.",
+            "Tier": "Rang {tier}",
+            "Thresholds": "Schadensschwellen (mittel / schwer), gelten für alle Segmente",
+            "Stress": "Stress, gilt für alle Segmente",
+            "Defeated": "Besiegt",
+            "Flying": "Flug",
+            "Collapsed": "Zusammengebrochen",
+            "Permanently": "endgültig",
+            "Tokens": "{n} Marker",
+            "ClearToken": "Marker löschen",
+            "Collapse": "Zusammenbrechen",
+            "Rise": "Aufrichten",
+            "Edit": "Anordnung bearbeiten",
+            "Done": "Fertig",
+            "EditHint": "Karten ziehen zum Verschieben, Ecke ziehen für die Größe, Doppelklick auf einen Namen zum Umbenennen, zwei Karten anklicken zum Verbinden oder Trennen",
+            "Editing": "Ziehe Karten, um sie zu verschieben, oder eine Ecke, um die Größe zu ändern; ein Doppelklick auf einen Namen benennt um. Klicke erst eine, dann eine andere Karte an, um sie als angrenzend zu verbinden oder zu trennen.",
+            "Arrange": "Token anordnen",
+            "ArrangeHint": "Ordnet die Token der Segmente auf der Karte wie auf der Tafel um das Token des Grundgerüsts an",
+            "Defeat": "Besiegen",
+            "Undefeat": "Sieg zurücknehmen",
+            "DefeatConfirm": "{colossus} als besiegt markieren?",
+            "Rules": "Regeln",
+            "MissingParts": "Nicht in der Szene: {n} Segment(e).",
+            "PlaceParts": "Segmente platzieren",
+            "Difficulty": "Schwierigkeitsgrad",
+            "ClimbDifficulty": "Klettern {n}",
+            "HP": "Trefferpunkte",
+            "NoHp": "TP: keine",
+            "Broken": "Gebrochen",
+            "Destroyed": "Zerstört",
+            "GroundOn": "Kann vom Boden aus erklettert werden (klicken zum Ändern)",
+            "GroundOff": "Vom Boden aus nicht erreichbar, bis der Koloss Zusammengebrochen ist (klicken zum Ändern)",
+            "ClimbHint": "Hierher klettern oder springen: Wurf auf Agilität oder Stärke, Schwierigkeitsgrad {n}",
+            "AddBroken": "Marker für Gebrochen platzieren",
+            "ClearBroken": "Marker für Gebrochen löschen",
+            "Sheet": "Bogen öffnen",
+            "NoSegments": "Dieser Koloss hat keine Segmente in der Szene.",
+            "Ground": "Am Boden",
+            "NobodyOnGround": "Niemand",
+            "On": "auf {segment}",
+            "OnGround": "am Boden",
+            "ClimbDownHint": "Herunterklettern",
+            "MeHint": "Klettere vom Boden auf ein Segment oder springe zu einem Segment, das an deines angrenzt. Auf einem Segment hast du Vorteil auf Angriffe dagegen, und sein Standardangriff kann nicht gegen dich genutzt werden.",
+            "NoCharacter": "Wähle das Token deines Charakters aus, um auf den Koloss zu klettern.",
+            "GMHint": "Klicke eine Karte an, um ihr Token auszuwählen, mit Rechtsklick visierst du es an. Ziehe ein Porträt, um einen SC ohne Wurf zu bewegen.",
+            "Features": "Der ganze Koloss",
+            "Legend": "Segmentregeln",
+            "Rename": "Segment umbenennen",
+            "Save": "Speichern",
+            "Linked": "{a} und {b} grenzen jetzt aneinander.",
+            "Unlinked": "{a} und {b} grenzen nicht mehr aneinander.",
+            "Climb": "Klettern",
+            "Leap": "Springen",
+            "ClimbPrompt": "Auf {colossus} klettern (<strong>{to}</strong>): Führe einen Aktionswurf gegen Schwierigkeitsgrad <strong>{difficulty}</strong> aus.",
+            "LeapPrompt": "Von {from} zu <strong>{to}</strong> springen: Führe einen Aktionswurf gegen Schwierigkeitsgrad <strong>{difficulty}</strong> aus.",
+            "ClimbFailed": "{name} schafft es nicht auf das Segment {segment}.",
+            "Why": {
+                "notClimbable": "Dieses Segment kann nicht erklettert werden.",
+                "notFromGround": "Dieses Segment ist vom Boden aus nicht erreichbar, bis der Koloss Zusammengebrochen ist.",
+                "notAdjacent": "Du kannst nur zu einem Segment springen, das an deines angrenzt.",
+                "same": "Du bist bereits dort."
+            }
+        },
+        "Drylands": {
+            "Title": "Kudamats Erwachen",
+            "Heading": "Kudamats Erwachen",
+            "Sub": "Kudamat zieht Macht aus seinen Seelensplittern, während die Gruppe rastet. Jeder erschlagene Koloss zerschmettert einen davon.",
+            "Kudamat": "Kudamat",
+            "KudamatDescription": "Der Gott im Berg Godfell, hervorgetreten mit einer Macht von {power}.",
+            "Phase": {
+                "hunt": "Jagd",
+                "interlude": "Zwischenspiel"
+            },
+            "PhaseBody": {
+                "hunt": "Ein Koloss hat sich erhoben. Rasten markieren jetzt die Entzugsleiste.",
+                "interlude": "Zeit für kleinere, persönliche Aufgaben in den Drylands. Rasten markieren die Leiste nicht."
+            },
+            "Track": "Entzugsleiste",
+            "TrackHint": "Beginnt mit einem markierten Feld. Kurze Rast während einer Jagd: 1 markieren. Lange Rast: 2 markieren. Wird ein Koloss besiegt oder ist die Leiste voll, würfle 1W12 pro markiertem Feld.",
+            "ShortRest": "Kurze Rast",
+            "LongRest": "Lange Rast",
+            "RollSiphon": "{n}W12 würfeln",
+            "Power": "Kudamats Macht",
+            "SetPower": "Kudamats Macht festlegen",
+            "PowerHint": "Träte er jetzt hervor: mittlere Schwelle {major}, schwere Schwelle {severe}.",
+            "Slain": "Erschlagene Kolosse",
+            "Level": "Gruppenstufe {level}",
+            "AddSlain": "Erschlagenen Koloss hinzufügen",
+            "ColossusName": "Name des Kolosses",
+            "RemoveSlain": "Erschlagenen Koloss entfernen",
+            "RemoveSlainConfirm": "{name} aus den erschlagenen Kolossen entfernen?",
+            "AlreadySlain": "{name} zählt bereits zu den erschlagenen Kolossen.",
+            "UnknownColossus": "Ein Koloss",
+            "Emerges": {
+                "Title": "Kudamat tritt hervor",
+                "Slain": "Alle neun Kolosse sind erschlagen. Kudamat tritt mit einer Macht von {power} aus dem Berg Godfell hervor.",
+                "Power": "Kudamats Macht erreicht {power}. Er tritt aus dem Berg Godfell hervor.",
+                "Thresholds": "Erstelle ihn als gegnerischen Koloss: mittlere Schwelle {major}, schwere Schwelle {severe}."
+            },
+            "Build": "Kudamat erstellen",
+            "Rebuild": "Kudamat erneut erstellen",
+            "Built": "Kudamat ist als Grundgerüst eines Kolosses erstellt (mittel {major}, schwer {severe}). Füge seine Segmente im Reiter „Koloss“ seiner Einstellungen hinzu.",
+            "Rules": "Kudamats Erwachen",
+            "HuntRules": "Jagden und Zwischenspiele",
+            "Reset": "Zurücksetzen",
+            "ResetConfirm": "Entzugsleiste, Kudamats Macht und die erschlagenen Kolosse zurücksetzen?",
+            "NotHunting": "Die Gruppe ist nicht auf der Jagd: Rasten markieren die Entzugsleiste nicht.",
+            "LastRest": {
+                "short": "Zuletzt markiert: eine kurze Rast am {date}.",
+                "long": "Zuletzt markiert: eine lange Rast am {date}."
+            },
+            "Siphon": {
+                "Title": "Kudamat entzieht Macht",
+                "Short": "Eine kurze Rast während der Jagd: Die Entzugsleiste steht bei {track}/{max}.",
+                "Long": "Eine lange Rast während der Jagd: Die Entzugsleiste steht bei {track}/{max}.",
+                "RollTitle": "Der Seelensplitter nährt Kudamat",
+                "Result": "Kudamats Macht steigt um {gained}: {from} → <strong>{to}</strong>. Die Entzugsleiste wird auf 1 zurückgesetzt.",
+                "Reason": {
+                    "full": "Die Entzugsleiste ist voll.",
+                    "defeated": "Ein Koloss ist besiegt.",
+                    "manual": "Die SL würfelt den Entzug."
+                }
+            },
+            "Shatter": {
+                "Title": "Ein Seelensplitter zerspringt",
+                "Body": "{name} ist erschlagen, der bewachte Seelensplitter zerspringt, und Kudamat kann nicht länger daraus schöpfen.",
+                "Level": "Die SC steigen sofort auf Stufe {level} auf.",
+                "Count": "Erschlagene Kolosse: {n} von {total}."
+            },
+            "Log": {
+                "Title": "Protokoll",
+                "Short": "Kurze Rast: Entzugsleiste {from} → {to}",
+                "Long": "Lange Rast: Entzugsleiste {from} → {to}",
+                "Siphon": "{n}W12 gewürfelt: Kudamat erhält {gained}, Macht {power}",
+                "Slain": "{name} erschlagen",
+                "Unslain": "{name} aus den erschlagenen Kolossen entfernt",
+                "PowerSet": "Macht auf {power} gesetzt",
+                "Built": "Kudamat erstellt (mittel {major}, schwer {severe})",
+                "Reset": "Kampagne zurückgesetzt",
+                "Phase": {
+                    "hunt": "Eine Jagd beginnt",
+                    "interlude": "Ein Zwischenspiel beginnt"
+                }
+            }
+        },
+        "Settings": {
+            "Segment": {
+                "Legend": "Koloss-Tafel",
+                "Key": "Segmentschlüssel",
+                "KeyHint": "Kurzname, mit dem andere Segmente angeben, dass sie an dieses angrenzen, etwa „torso“ oder „leg“.",
+                "Adjacent": "Angrenzende Segmente",
+                "AdjacentHint": "Schlüssel der Segmente, zu denen ein SC von hier aus springen kann, durch Kommas getrennt. Leer lassen, um alle Segmente zu erlauben. Du kannst Karten auch auf der Tafel verbinden.",
+                "Ground": "Vom Boden aus erkletterbar",
+                "GroundHint": "Aus für Segmente hoch über dem Boden: Sie sind nur von angrenzenden Segmenten aus erreichbar oder wenn der Koloss Zusammengebrochen ist."
+            },
+            "damageRules": {
+                "Name": "Schadensregeln für Segmente",
+                "Hint": "Wendet Treffzone, Gepanzert, Schwachstelle, Unverwundbar und Geschützt an, wenn ein Segment Schaden erleidet, und flüstert der SL zu, was sich geändert hat."
+            },
+            "enforce": {
+                "Name": "Gebrochene und Zerstörte Segmente können nicht handeln",
+                "Hint": "Verhindert, dass Gebrochene Segmente Aktionen und Reaktionen nutzen, dass Zerstörte Segmente Merkmale nutzen und dass der Standardangriff eines Segments SC trifft, die sich darauf befinden."
+            },
+            "riderAdvantage": {
+                "Name": "Vorteil auf dem Segment",
+                "Hint": "Ein SC auf einem Segment hat Vorteil auf Angriffe gegen dieses Segment."
+            },
+            "collapse": {
+                "Name": "Automatisch zusammenbrechen",
+                "Hint": "Lässt den Koloss zusammenbrechen, wenn das Merkmal „Zusammenbruch“ eines Segments ausgelöst wird (Beine markiert oder Zerstört)."
+            },
+            "climbRolls": {
+                "Name": "Würfeln zum Klettern",
+                "Hint": "Auf ein Segment zu klettern oder zu einem anderen zu springen verlangt einen Wurf auf Agilität oder Stärke gegen den Schwierigkeitsgrad des Segments. Aus: Klettern bewegt den SC einfach."
+            },
+            "moveTokens": {
+                "Name": "SC-Token auf Segmente bewegen",
+                "Hint": "Klettert ein SC auf ein Segment, wird sein Token auf das Token des Segments bewegt."
+            },
+            "autoArrange": {
+                "Name": "Token der Segmente anordnen",
+                "Hint": "Ordnet beim Platzieren eines Kolosses die Token der Segmente in seiner Form an, statt sie zu verstreuen."
+            },
+            "arrangeScale": {
+                "Name": "Maßstab der Anordnung",
+                "Hint": "Rasterfelder pro Tafelfeld beim Anordnen der Token der Segmente auf der Karte."
+            },
+            "conditions": {
+                "Name": "Zustände Verunsichert, Erschüttert und Gefangen",
+                "Hint": "Fügt die Zustände der Kolosse als Token-Zustände hinzu. Verunsichert blockiert die Hoffnung des nächsten Wurfs mit Hoffnung; Erschüttert gibt Nachteil auf Reaktionswürfe bis zum nächsten Wurf mit Hoffnung."
+            },
+            "campaign": {
+                "Name": "Kudamats Erwachen",
+                "Hint": "Verfolgt die Entzugsleiste, Kudamats Macht und die erschlagenen Kolosse und bietet an, den Seelensplitter zu zerschmettern, wenn ein Koloss besiegt ist."
+            },
+            "autoSiphon": {
+                "Name": "Rasten markieren die Entzugsleiste",
+                "Hint": "Während einer Jagd markiert eine kurze Rast die Leiste einmal, eine lange zweimal."
+            },
+            "restWindow": {
+                "Name": "Zeitfenster für Rasten (Minuten)",
+                "Hint": "Jeder SC sendet eine eigene Rastkarte. Gleichartige Rasten innerhalb so vieler Minuten zählen als eine."
+            },
+            "campaignPublic": {
+                "Name": "Spielende sehen Kudamats Macht",
+                "Hint": "Entzugswürfe und Änderungen der Leiste sind öffentlich. Aus: Nur die SL sieht sie."
+            }
+        }
+    }
+}

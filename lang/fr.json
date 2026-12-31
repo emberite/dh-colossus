@@ -1,0 +1,353 @@
+{
+    "DHCO": {
+        "Menu": {
+            "Legend": "Colossus of the Drylands",
+            "Board": "Plateau du colosse",
+            "Drylands": "L’émergence de Kudamat",
+            "Colossi": "Colosses"
+        },
+        "Card": {
+            "Alias": "Les Drylands",
+            "Broken": {
+                "Title": "{segment} : Brisé",
+                "Body": "{colossus} : le segment {segment} est <em>Brisé</em> ({n} jeton(s)) et ne peut utiliser ni actions ni réactions tant que tous les jetons ne sont pas retirés."
+            },
+            "Repaired": {
+                "Title": "{segment} : rétabli",
+                "Body": "Le dernier jeton est retiré : le segment {segment} n’est plus <em>Brisé</em>."
+            },
+            "Destroyed": {
+                "Title": "{segment} : Détruit",
+                "Body": "{colossus} : le segment {segment} coche son dernier point de Blessure et est <em>Détruit</em>. Il ne peut plus utiliser aucune de ses aptitudes, mais il est toujours là : les PJ peuvent l’escalader et le traverser."
+            },
+            "Cascade": {
+                "Title": "Cascade",
+                "Body": "Segment {from} Détruit : le segment {to} coche {n} PB."
+            },
+            "Collapsed": {
+                "Title": "{colossus} s’effondre",
+                "Body": "{colossus} est à l’état <em>Effondré</em> : les segments inaccessibles depuis le sol peuvent maintenant être escaladés.",
+                "Permanent": "{colossus} est à l’état <em>Effondré</em> pour de bon : tous les segments peuvent être escaladés depuis le sol."
+            },
+            "Risen": {
+                "Title": "{colossus} se relève",
+                "Body": "{colossus} n’est plus à l’état Effondré. Les segments situés loin au-dessus du sol sont de nouveau hors d’atteinte."
+            },
+            "Rider": {
+                "Climb": "<strong>{name}</strong> grimpe sur {colossus} (<strong>{to}</strong>).",
+                "Leap": "<strong>{name}</strong> saute d’un segment à l’autre : {from} → <strong>{to}</strong>.",
+                "Down": "<strong>{name}</strong> descend de {colossus}.",
+                "Fall": "<strong>{name}</strong> tombe de {colossus} !",
+                "Thrown": "{colossus} projette <strong>{name}</strong> au sol !",
+                "FallDamage": "{colossus} vole : un PJ qui heurte le sol subit {damage} dégâts physiques."
+            },
+            "ShakeOff": {
+                "Title": "{colossus} se débarrasse de ses assaillants",
+                "Body": "Les cibles qui ratent leur jet de réaction de Force tombent au sol et cochent un PB. Cliquez sur ceux qui tombent :",
+                "Falls": "{name} tombe"
+            },
+            "Defeated": {
+                "Title": "{colossus} : vaincu !",
+                "Fatal": "Son segment fatal, {segment}, est Détruit.",
+                "Chain": "Tous les segments de la Chaîne {chain} sont Détruits.",
+                "All": "Tous les segments sont Détruits.",
+                "GM": "Le colosse tombe.",
+                "Shard": "L’éclat d’âme que gardait {colossus} se brise dans les profondeurs de la terre, et un anneau d’essentia jaillit du sol à plus d’un kilomètre à la ronde.",
+                "Body": "Le colosse tombe.",
+                "Shatter": "Briser l’éclat d’âme"
+            },
+            "Swarm": "{name} agit à l’intérieur du segment {segment} et coche {n} Stress en repoussant les enfants de Kelir."
+        },
+        "Damage": {
+            "Title": "{segment} de {colossus}",
+            "Summary": "Les règles du colosse ont changé les PB cochés de <strong>{from}</strong> à <strong>{to}</strong> :",
+            "NoHp": "Le segment {segment} n’a pas de points de Blessure et ne subit pas de dégâts.",
+            "Invulnerable": "Invulnérable : le segment {segment} ne subit pas de dégâts pour l’instant.",
+            "Protected": "Protégé : le segment {segment} ne peut pas subir de dégâts pour l’instant.",
+            "Strike": "Frappe : le segment {segment} est immunisé aux dégâts des attaques qui ne sont pas effectuées à portée {range}.",
+            "Armored": "Blindé : le segment {segment} coche 1 PB de moins.",
+            "WeakPoint": "Point faible : le segment {segment} coche un PB supplémentaire."
+        },
+        "Range": {
+            "melee": "Mêlée",
+            "veryClose": "Très courte",
+            "close": "Courte",
+            "far": "Longue",
+            "veryFar": "Très longue"
+        },
+        "Form": {
+            "passive": "Passif",
+            "action": "Action",
+            "reaction": "Réaction"
+        },
+        "Rule": {
+            "fatal": "Fatal : quand il est Détruit, le colosse est vaincu",
+            "chain": "Chaîne : quand tous les segments de la chaîne sont Détruits, le colosse est vaincu",
+            "strike": "Frappe : immunisé aux dégâts des attaques qui ne sont pas effectuées à cette portée",
+            "armored": "Blindé : coche 1 PB de moins lors d’une attaque",
+            "weakPoint": "Point faible : coche un PB supplémentaire lors des attaques en Mêlée",
+            "invulnerable": "Invulnérable : ne subit pas de dégâts (ou seulement s’il est Brisé)",
+            "protected": "Protégé : ne peut pas subir de dégâts tant que sa condition n’est pas remplie",
+            "climbing": "Escalade : modifie la Difficulté pour l’escalader",
+            "notClimbable": "Inescaladable : ne peut pas être escaladé",
+            "cascade": "Cascade : quand il est Détruit, un autre segment coche des PB",
+            "collapse": "Effondrement : le colosse s’effondre quand son déclencheur est rempli",
+            "flying": "Vol",
+            "fallDamage": "Dégâts de chute",
+            "riderStress": "Les jets d’action sur ce segment coûtent un Stress",
+            "notWhileCollapsed": "Inutilisable à l’état Effondré"
+        },
+        "Condition": {
+            "dhcoBroken": {
+                "Name": "Brisé",
+                "Short": "Ce segment ne peut utiliser ni actions ni réactions tant que l’état n’est pas effacé."
+            },
+            "dhcoDestroyed": {
+                "Name": "Détruit",
+                "Short": "Ce segment a coché son dernier point de Blessure et ne peut plus utiliser aucune de ses aptitudes."
+            },
+            "dhcoCollapsed": {
+                "Name": "Effondré",
+                "Short": "Le colosse s’est effondré : les segments inaccessibles depuis le sol peuvent être escaladés."
+            },
+            "dhcoShaken": {
+                "Name": "Secoué",
+                "Short": "Vous ne gagnez pas d’Espoir sur un résultat avec Espoir ; à la place, effacez l’état Secoué.",
+                "Blocked": "{name} est à l’état Secoué : pas d’Espoir sur ce jet, et l’état Secoué est effacé."
+            },
+            "dhcoRattled": {
+                "Name": "Ébranlé",
+                "Short": "Vous avez un désavantage aux jets de réaction jusqu’à votre prochain jet avec Espoir."
+            },
+            "dhcoTrapped": {
+                "Name": "Piégé",
+                "Short": "Piégé à l’intérieur du colosse jusqu’à ce que le segment qui vous retient subisse des dégâts Majeurs ou plus."
+            }
+        },
+        "Notify": {
+            "NoGM": "Un MJ doit être connecté pour modifier le colosse.",
+            "NoCore": "Le module Daggerheart Core Rulebook n’est pas actif.",
+            "NoCoreModule": "Colossus : le module Daggerheart Core Rulebook (daggerheart-core) n’est pas actif. Les illustrations des colosses et les liens vers le livre de règles en proviennent.",
+            "Destroyed": "Le segment {segment} est Détruit et ne peut utiliser aucune de ses aptitudes.",
+            "Broken": "Le segment {segment} est Brisé et ne peut utiliser ni actions ni réactions tant que tous ses jetons ne sont pas retirés.",
+            "Collapsed": "{colossus} est à l’état Effondré et ne peut pas utiliser {feature}.",
+            "RiderImmune": "L’attaque standard du segment {segment} ne peut pas viser un PJ qui se trouve dessus ({names}). Utilisez un autre segment.",
+            "RiderAdvantage": "{name} est sur ce segment : avantage à l’attaque.",
+            "NoCharacter": "Sélectionnez le jeton de votre personnage (ou définissez votre personnage) pour grimper.",
+            "NotOnScene": "Placez le colosse sur la scène pour ouvrir son plateau.",
+            "NoBaseActor": "L’acteur de ce segment n’est pas dans le monde : sa disposition ne peut pas être enregistrée. Importez d’abord le colosse."
+        },
+        "Board": {
+            "Title": "Plateau du colosse",
+            "Open": "Plateau du colosse",
+            "EmptyTitle": "Aucun colosse ici",
+            "EmptyBody": "Glissez la structure d’un colosse depuis le compendium des colosses sur la scène : ses segments sont placés avec elle et apparaissent ici.",
+            "Tier": "Palier {tier}",
+            "Thresholds": "Seuils de dégâts (Majeur / Grave), communs à tous les segments",
+            "Stress": "Stress, commun à tous les segments",
+            "Defeated": "Vaincu",
+            "Flying": "En vol",
+            "Collapsed": "Effondré",
+            "Permanently": "définitivement",
+            "Tokens": "{n} jeton(s)",
+            "ClearToken": "Retirer un jeton",
+            "Collapse": "Effondrer",
+            "Rise": "Relever",
+            "Edit": "Modifier la disposition",
+            "Done": "Terminé",
+            "EditHint": "Glissez les cartes pour les déplacer, tirez le coin pour redimensionner, double-cliquez sur un nom pour renommer, cliquez sur deux cartes pour les relier ou les séparer",
+            "Editing": "Glissez les cartes pour les déplacer, tirez un coin pour redimensionner, double-cliquez sur un nom pour renommer. Cliquez sur une carte, puis sur une autre, pour les rendre adjacentes ou non.",
+            "Arrange": "Disposer les jetons",
+            "ArrangeHint": "Place les jetons des segments sur la scène selon la forme du plateau, autour du jeton de la structure",
+            "Defeat": "Vaincre",
+            "Undefeat": "Annuler la défaite",
+            "DefeatConfirm": "Marquer {colossus} comme vaincu ?",
+            "Rules": "Règles",
+            "MissingParts": "{n} segment(s) absent(s) de la scène.",
+            "PlaceParts": "Placer les segments",
+            "Difficulty": "Difficulté",
+            "ClimbDifficulty": "escalade {n}",
+            "HP": "Points de Blessure",
+            "NoHp": "PB : aucun",
+            "Broken": "Brisé",
+            "Destroyed": "Détruit",
+            "GroundOn": "Peut être escaladé depuis le sol (cliquez pour changer)",
+            "GroundOff": "Hors d’atteinte depuis le sol tant que le colosse n’est pas Effondré (cliquez pour changer)",
+            "ClimbHint": "Grimper ou sauter ici : jet d’Agilité ou de Force, Difficulté {n}",
+            "AddBroken": "Placer un jeton Brisé",
+            "ClearBroken": "Retirer un jeton Brisé",
+            "Sheet": "Ouvrir la feuille",
+            "NoSegments": "Ce colosse n’a aucun segment sur la scène.",
+            "Ground": "Au sol",
+            "NobodyOnGround": "Personne",
+            "On": "sur : {segment}",
+            "OnGround": "au sol",
+            "ClimbDownHint": "Descendre",
+            "MeHint": "Grimpez sur un segment depuis le sol, ou sautez vers un segment adjacent à celui où vous vous trouvez. Tant que vous êtes sur un segment, vous avez l’avantage aux attaques contre lui, et son attaque standard ne peut pas vous viser.",
+            "NoCharacter": "Sélectionnez le jeton de votre personnage pour escalader le colosse.",
+            "GMHint": "Cliquez sur une carte pour sélectionner son jeton, faites un clic droit pour le cibler. Glissez un portrait pour déplacer un PJ sans jet.",
+            "Features": "Le colosse entier",
+            "Legend": "Règles des segments",
+            "Rename": "Renommer le segment",
+            "Save": "Enregistrer",
+            "Linked": "{a} et {b} sont maintenant adjacents.",
+            "Unlinked": "{a} et {b} ne sont plus adjacents.",
+            "Climb": "Grimper",
+            "Leap": "Sauter",
+            "ClimbPrompt": "Grimper sur {colossus} (<strong>{to}</strong>) : faites un jet d’action contre une Difficulté de <strong>{difficulty}</strong>.",
+            "LeapPrompt": "Sauter, {from} → <strong>{to}</strong> : faites un jet d’action contre une Difficulté de <strong>{difficulty}</strong>.",
+            "ClimbFailed": "{name} n’arrive pas à atteindre le segment {segment}.",
+            "Why": {
+                "notClimbable": "Ce segment ne peut pas être escaladé.",
+                "notFromGround": "Ce segment est hors d’atteinte depuis le sol tant que le colosse n’est pas Effondré.",
+                "notAdjacent": "Vous ne pouvez sauter que vers un segment adjacent à celui où vous vous trouvez.",
+                "same": "Vous y êtes déjà."
+            }
+        },
+        "Drylands": {
+            "Title": "L’émergence de Kudamat",
+            "Heading": "L’émergence de Kudamat",
+            "Sub": "Kudamat puise du pouvoir dans ses éclats d’âme pendant que le groupe se repose. Chaque colosse abattu en brise un.",
+            "Kudamat": "Kudamat",
+            "KudamatDescription": "Le dieu de Godfell Mountain, sorti avec une Puissance de {power}.",
+            "Phase": {
+                "hunt": "Chasse",
+                "interlude": "Interlude"
+            },
+            "PhaseBody": {
+                "hunt": "Un colosse s’est levé. Les repos pris maintenant cochent la piste de Siphon.",
+                "interlude": "Le temps de tâches plus modestes et personnelles à travers les Drylands. Les repos ne cochent pas la piste."
+            },
+            "Track": "Piste de Siphon",
+            "TrackHint": "Commence avec une case cochée. Court repos pendant une chasse : cochez 1 case. Long repos : cochez 2 cases. Quand un colosse est vaincu ou que la piste est pleine, lancez un d12 par case cochée.",
+            "ShortRest": "Court repos",
+            "LongRest": "Long repos",
+            "RollSiphon": "Lancer {n}d12",
+            "Power": "Puissance de Kudamat",
+            "SetPower": "Définir la Puissance de Kudamat",
+            "PowerHint": "S’il émergeait maintenant : seuil Majeur {major}, seuil Grave {severe}.",
+            "Slain": "Colosses abattus",
+            "Level": "groupe de niveau {level}",
+            "AddSlain": "Ajouter un colosse abattu",
+            "ColossusName": "Nom du colosse",
+            "RemoveSlain": "Retirer un colosse abattu",
+            "RemoveSlainConfirm": "Retirer {name} des colosses abattus ?",
+            "AlreadySlain": "{name} fait déjà partie des colosses abattus.",
+            "UnknownColossus": "Un colosse",
+            "Emerges": {
+                "Title": "Kudamat émerge",
+                "Slain": "Les neuf colosses sont abattus. Kudamat émerge de Godfell Mountain avec une Puissance de {power}.",
+                "Power": "La Puissance de Kudamat atteint {power}. Il émerge de Godfell Mountain.",
+                "Thresholds": "Construisez-le comme un adversaire Colosse : seuil Majeur {major}, seuil Grave {severe}."
+            },
+            "Build": "Construire Kudamat",
+            "Rebuild": "Reconstruire Kudamat",
+            "Built": "Kudamat est construit comme structure de colosse (Majeur {major}, Grave {severe}). Ajoutez ses segments dans l’onglet Colosse de ses paramètres.",
+            "Rules": "L’émergence de Kudamat",
+            "HuntRules": "Chasses et interludes",
+            "Reset": "Réinitialiser",
+            "ResetConfirm": "Réinitialiser la piste de Siphon, la Puissance de Kudamat et les colosses abattus ?",
+            "NotHunting": "Le groupe n’est pas en chasse : les repos ne cochent pas la piste de Siphon.",
+            "LastRest": {
+                "short": "Dernière coche : un court repos, le {date}.",
+                "long": "Dernière coche : un long repos, le {date}."
+            },
+            "Siphon": {
+                "Title": "Kudamat siphonne",
+                "Short": "Un court repos pendant la chasse : la piste de Siphon est à {track}/{max}.",
+                "Long": "Un long repos pendant la chasse : la piste de Siphon est à {track}/{max}.",
+                "RollTitle": "L’éclat d’âme nourrit Kudamat",
+                "Result": "La Puissance de Kudamat augmente de {gained} : {from} → <strong>{to}</strong>. La piste de Siphon revient à 1.",
+                "Reason": {
+                    "full": "La piste de Siphon est pleine.",
+                    "defeated": "Un colosse est vaincu.",
+                    "manual": "Le MJ lance le siphon."
+                }
+            },
+            "Shatter": {
+                "Title": "Un éclat d’âme se brise",
+                "Body": "{name} abattu, l’éclat d’âme sous sa garde se brise, et Kudamat ne peut plus y puiser.",
+                "Level": "Les PJ montent immédiatement de niveau et passent au niveau {level}.",
+                "Count": "Colosses abattus : {n} sur {total}."
+            },
+            "Log": {
+                "Title": "Journal",
+                "Short": "Court repos : piste de Siphon {from} → {to}",
+                "Long": "Long repos : piste de Siphon {from} → {to}",
+                "Siphon": "{n}d12 lancés : Kudamat gagne {gained}, Puissance {power}",
+                "Slain": "Abattu : {name}",
+                "Unslain": "Retiré des colosses abattus : {name}",
+                "PowerSet": "Puissance réglée sur {power}",
+                "Built": "Kudamat construit (Majeur {major}, Grave {severe})",
+                "Reset": "Campagne réinitialisée",
+                "Phase": {
+                    "hunt": "Une chasse commence",
+                    "interlude": "Un interlude commence"
+                }
+            }
+        },
+        "Settings": {
+            "Segment": {
+                "Legend": "Plateau du colosse",
+                "Key": "Clé du segment",
+                "KeyHint": "Nom court que les autres segments utilisent pour indiquer qu’ils sont adjacents à celui-ci, comme « torso » ou « leg ».",
+                "Adjacent": "Segments adjacents",
+                "AdjacentHint": "Clés des segments vers lesquels un PJ peut sauter depuis celui-ci, séparées par des virgules. Laissez vide pour autoriser tous les segments. Vous pouvez aussi relier les cartes sur le plateau.",
+                "Ground": "Escaladable depuis le sol",
+                "GroundHint": "À désactiver pour les segments situés loin au-dessus du sol : on ne peut les atteindre que depuis des segments adjacents, ou une fois le colosse Effondré."
+            },
+            "damageRules": {
+                "Name": "Règles de dégâts des segments",
+                "Hint": "Applique Frappe, Blindé, Point faible, Invulnérable et Protégé quand un segment subit des dégâts, et chuchote au MJ ce qui a changé."
+            },
+            "enforce": {
+                "Name": "Les segments Brisés et Détruits ne peuvent pas agir",
+                "Hint": "Empêche les segments Brisés d’utiliser des actions et des réactions, les segments Détruits d’utiliser des aptitudes, et l’attaque standard d’un segment de viser un PJ qui se trouve dessus."
+            },
+            "riderAdvantage": {
+                "Name": "Avantage sur le colosse",
+                "Hint": "Un PJ qui se trouve sur un segment a l’avantage aux attaques contre ce segment."
+            },
+            "collapse": {
+                "Name": "Effondrement automatique",
+                "Hint": "Le colosse s’effondre quand l’aptitude Effondrement d’un segment se déclenche (jambes cochées ou Détruites)."
+            },
+            "climbRolls": {
+                "Name": "Jet pour grimper",
+                "Hint": "Grimper sur un segment ou sauter vers un autre demande un jet d’Agilité ou de Force contre la Difficulté du segment. Désactivé : grimper déplace simplement le PJ."
+            },
+            "moveTokens": {
+                "Name": "Déplacer les jetons des PJ sur les segments",
+                "Hint": "Quand un PJ grimpe sur un segment, son jeton est déplacé sur celui du segment."
+            },
+            "autoArrange": {
+                "Name": "Disposer les jetons des segments",
+                "Hint": "Quand un colosse est placé, ses jetons de segments sont disposés selon la forme du colosse au lieu d’être éparpillés."
+            },
+            "arrangeScale": {
+                "Name": "Échelle de la disposition",
+                "Hint": "Nombre de cases de grille par case du plateau quand les jetons des segments sont disposés sur la scène."
+            },
+            "conditions": {
+                "Name": "États Secoué, Ébranlé et Piégé",
+                "Hint": "Ajoute les états des colosses aux statuts des jetons. Secoué bloque l’Espoir du prochain jet avec Espoir ; Ébranlé donne un désavantage aux jets de réaction jusqu’au prochain jet avec Espoir."
+            },
+            "campaign": {
+                "Name": "L’émergence de Kudamat",
+                "Hint": "Suit la piste de Siphon, la Puissance de Kudamat et les colosses abattus, et propose de briser l’éclat d’âme quand un colosse est vaincu."
+            },
+            "autoSiphon": {
+                "Name": "Les repos cochent la piste de Siphon",
+                "Hint": "Pendant une chasse, un court repos coche la piste une fois et un long repos deux fois."
+            },
+            "restWindow": {
+                "Name": "Fenêtre de repos (minutes)",
+                "Hint": "Chaque PJ publie sa propre carte de repos. Les repos du même type pris dans cet intervalle comptent comme un seul."
+            },
+            "campaignPublic": {
+                "Name": "Les joueurs voient la Puissance de Kudamat",
+                "Hint": "Les jets de siphon et les changements de la piste sont publics. Désactivé : seul le MJ les voit."
+            }
+        }
+    }
+}
