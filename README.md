@@ -11,7 +11,7 @@ A Foundry VTT module for running the **Colossus of the Drylands** campaign frame
 - [**Daggerheart Core Rulebook**](https://www.foundryvtt.store/products/daggerheart-core) module (`daggerheart-core`): provides the art of the colossi and the rulebook pages this module links to. Colossus doesn't include that art itself.
 - Optional: [**Dice So Nice**](https://foundryvtt.com/packages/dice-so-nice) for 3D siphon rolls
 
-Colossus can't be active together with Hotpot (`dh-hotpot`), Five Banners (`dh-5banners`), Horizon (`dh-horizon`) or Weredragon (`dh-weredragon`). Run one campaign frame module at a time.
+Colossus can't be active together with Potluck (`dh-potluck`), Five Banners (`dh-5banners`), Horizon (`dh-horizon`) or Weredragon (`dh-weredragon`). Run one campaign frame module at a time.
 
 ## Installation
 
